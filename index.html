@@ -5,9 +5,65 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The Todos</title>
+
+    <!-- Bootstrap CSS -->
+    <link
+      rel="stylesheet"
+      href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css"
+    />
+
+    <!-- (Valfritt) Bootstrap JS + jQuery om du använder dynamiska komponenter -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Karla&family=Lobster+Two&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Delius&family=Delius+Swash+Caps&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
-    <div id="app"></div>
+    <div
+      id="app"
+      class="d-flex flex-column justify-content-center align-items-center m-5 gap-5"
+      style="font-size: clamp(11px, 2vw, 16px); font-family: Karla"
+    >
+      <div
+        id="container"
+        style="min-width: 75vw; border-radius: 30px"
+        class="box-shadow"
+      >
+        <div
+          id="form"
+          class="d-flex flex-column align-items-center justify-content-evenly w-100 p-5 gap-5"
+        ></div>
+
+        <div
+          class="d-flex justify-content-center align-items-center w-75 mx-auto m-5 p-5 box-shadow"
+          style="border-radius: 30px; background-color: #e2e2e2"
+        >
+          <div class="row w-100">
+            <div id="unCompletedTasks" class="col">
+              <h3 class="display-5 delius-swash-caps-regular font-color">
+                Incompleted tasks:
+              </h3>
+            </div>
+            <div id="completedTasks" class="col">
+              <h3 class="display-5 delius-swash-caps-regular font-color">
+                Completed tasks:
+              </h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
