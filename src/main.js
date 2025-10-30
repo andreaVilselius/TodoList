@@ -3,11 +3,7 @@ import { Todo } from "./Todo";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "bootstrap/dist/js/bootstrap.bundle.min.js";
 
-//visa ett antal punkter som ska göras
-//när slutförd: användaren markerar och punkten försvinner från listan
-//skapa formulär som låter anv skapa todos i efterhand.
-//visa klara händelser och klicka tillbaka så att de blir oklara igen.
-//sortera ordningen på todos.
+//Andrea Vilselius
 
 //create objects
 const cleanRoom = new Todo("cleaning", false);
@@ -28,7 +24,7 @@ const populateList = () => {
   todoList.push(cleanRoom, finnishHomeWork, makeDinner, handleTrash);
 };
 
-//skapa formulär
+//create forms
 const formDiv = document.getElementById("form");
 const label = document.createElement("label");
 label.innerHTML = "Add a Todo:";
@@ -44,11 +40,13 @@ textInput.style.outline = "none";
 textInput.style.border = "none";
 textInput.style.borderBottom = "2px rgb(128, 128, 128) solid";
 
-//skapa knappar
+//create buttons
 const buttonDiv = document.createElement("div");
 buttonDiv.classList.add("d-flex", "gap-4");
 
 const addBtn = document.createElement("button");
+
+//add functionality & style to buttons
 addBtn.innerHTML = "Add todo";
 addBtn.classList.add("rounded", "todo-btn-color");
 addBtn.style.maxWidth = "300px";
@@ -62,10 +60,12 @@ sortBtn.style.maxWidth = "300px";
 sortBtn.classList.add("box-shadow");
 sortBtn.style.border = "none";
 
+//append buttons to divs
 buttonDiv.append(addBtn, sortBtn);
 formDiv.append(label, textInput, buttonDiv);
 
-//funktioner
+//functions
+
 const addTask = () => {
   let taskInput = textInput.value;
   if (taskInput.length <= 0) {
@@ -76,7 +76,8 @@ const addTask = () => {
   displayUncompletedTasks(newTask);
   textInput.value = "";
 };
-//skapa ofärdig html lista
+
+//create html for uncompleted tasks
 const displayUncompletedTasks = (task) => {
   ul.innerHTML = "";
   ul.style.listStyleType = "none";
@@ -121,7 +122,7 @@ const displayUncompletedTasks = (task) => {
   taskDiv.appendChild(ul);
 };
 
-//skapa färdig html lista
+//create html for completed tasks
 const displayCompletedTasks = () => {
   ul1.innerHTML = "";
   ul1.style.listStyleType = "none";
@@ -163,7 +164,7 @@ const displayCompletedTasks = () => {
   completedDiv.appendChild(ul1);
 };
 
-//hantera raderade uppgifter
+//handle and remove tasks
 const handleDeletedTasks = (deleteBtn, list, i, refreshList) => {
   deleteBtn.addEventListener("click", () => {
     deleteElement(list, i);
@@ -171,7 +172,7 @@ const handleDeletedTasks = (deleteBtn, list, i, refreshList) => {
   });
 };
 
-//lägga till och ta bort färdiga & ofärdiga uppgifter i resp lista
+//handle and remove completed and uncompleted tasks in respective list
 const handleTasksToggle = (checkbox, todo, i) => {
   checkbox.addEventListener("click", () => {
     if (checkbox.checked) {
@@ -188,19 +189,19 @@ const handleTasksToggle = (checkbox, todo, i) => {
   });
 };
 
-//visa HTML
+//display HTML
 const renderAll = () => {
   displayUncompletedTasks();
   displayCompletedTasks();
 };
 
-//sortera lista i bokstavsordning
+//sort lists by capital
 const sortLists = () => {
   todoList.sort((a, b) => a.task.localeCompare(b.task));
   completedTasks.sort((a, b) => a.task.localeCompare(b.task));
   renderAll();
 };
-//ta bort element ur lista
+//remove element from list
 const deleteElement = (list, i) => {
   list.splice(i, 1);
 };
@@ -209,4 +210,3 @@ populateList();
 displayUncompletedTasks();
 addBtn.addEventListener("click", addTask);
 sortBtn.addEventListener("click", sortLists);
-//------- ---------------------------
