@@ -40,3 +40,4 @@ för att köra projektet.
 - Börja med att planera ert arbete, börja inte med Visual Studio Code, även om det är lockande.
 - Gör ert bästa att inte stressa. Lättare sagt än gjort, jag vet. Men ingen mår bättre av att stressa.
 - Ha roligt, skratta när det blir fel och fortsätt att vara nyfiken :)
+# TodoList
